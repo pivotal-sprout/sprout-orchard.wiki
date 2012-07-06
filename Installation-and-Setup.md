@@ -117,7 +117,9 @@ Add the network share where the DeploySutdio masters are located.
  * append the following line to the sudoers:<br />
 %staff  ALL=(ALL) NOPASSWD: ALL
 1. Set up ssh
-
+ * ssh-keygen -f ~/.ssh/id_apple_orchard -N ''
+ * cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}
+ * scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/
 
 ## Setting up Jenkins
 
