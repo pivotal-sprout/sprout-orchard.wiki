@@ -106,15 +106,18 @@ VMWare Fusion does not allow netbooting (as of 4.1.3).  If that is the case, you
 1. Install Jenkins
 1. Add the Git Plugin
 
-### Create the Jenkins build project
-1. Project name: **Apple Orchard Image**
+### Create the Jenkins job
+1. Job name: **Apple Orchard Image**<br />
+free-style software project
+1. Description: Creates images to be used by DeployStudio
+1. Source Code Management
  1. Select **Git**
  1. URL of repository: **git://github.com/pivotalexperimental/apple_orchard.git**		
 1. Build Triggers
- 1. Check **Build after other projects are built**
  1. Check **Poll SCM**
  1. Schedule * * * * *
 1. Build
+ 1. Select **Execute Shell**
  1. Execute shell Command: Use [this](/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
 
 ### Create the Jenkins trigger project
@@ -123,5 +126,7 @@ VMWare Fusion does not allow netbooting (as of 4.1.3).  If that is the case, you
 1. Select **Git**
  1. URL of repository: **git@github.com:pivotal/pivotal_workstation.git**
 1. Build Triggers
- 1. Select **Poll SCM**<br />
- 1. Schedule * * * * *
+ 1. Check **Poll SCM**<br />
+ 1. Schedule 1,16,31,46 * * * *
+1. Build
+ 1. Execute Shell
