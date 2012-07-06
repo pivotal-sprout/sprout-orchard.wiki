@@ -101,15 +101,31 @@ VMWare Fusion does not allow netbooting (as of 4.1.3).  If that is the case, you
 
 ### Post-pristine Configuration of "Persistent" personality
 1. Boot the OS X Build machine
-1. Turn off energy saver<br />
+1. System tweaks:
+ * System Preferences &rarr; Energy Saver &rarr; **Computer Sleep** &rarr; Never
+ * System Preferences &rarr; Energy Saver &rarr; **Display Sleep** &rarr; Never
+ * System Preferences &rarr; Energy Saver &rarr; **Put the hard disk(s) ...** &rarr; Unchecked
+ * System Preferences &rarr; Desktop & Screen Saver &rarr; Screen Saver &rarr; **Start Screen Saver**: Never
+ * System Preferences &rarr; **Screen Sharing**: Checked
+ * System Preferences &rarr; **Remote Login**: Checked
+ * System Preferences &rarr; Users & Groups &rarr; Automatic login: ***pivotal***
+ * System Preferences &rarr; Users & Groups &rarr; ***pivotal*** &rarr; Login Items &rarr; **+**<br />
+Add the network share where the DeploySutdio masters are located.
+1. Fix sudo
+ * Bring up a terminal
+ * sudo visudo
+ * append the following line to the sudoers:<br />
+%staff  ALL=(ALL) NOPASSWD: ALL
+1. Set up ssh
 
-	
+
 ## Setting up Jenkins
 
 [Jenkins](http://jenkins-ci.org/) is an extendable open source continuous integration server.  This is how to set up Jenkins to kick off an automatic build of a new image every time a change is committed to the build cookbook(s).
 
 1. Install Jenkins
 1. Add the Git Plugin
+1. Access Jenkins from its web interface
 
 ### Create the Jenkins job
 1. Job name: **Apple Orchard Image**<br />
