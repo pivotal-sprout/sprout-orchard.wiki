@@ -98,6 +98,11 @@ VMWare Fusion does not allow netbooting (as of 4.1.3).  If that is the case, you
 1. Type **sudo hdiutil create -srcfolder /Volumes/NEWLY_IMAGED /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
 1. Type **sudo asr imagescan --allowfragmentedcatalog --source /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
 1. Type **cd /Volumes/DeployStudio/Masters/HFS/; ln -sf $DESTFILE lion\_mostly\_pristine.i386.hfs.dmg**
+
+### Post-pristine Configuration of "Persistent" personality
+1. Boot the OS X Build machine
+1. Turn off energy saver<br />
+
 	
 ## Setting up Jenkins
 
@@ -130,3 +135,17 @@ free-style software project
  1. Schedule 1,16,31,46 * * * *
 1. Build
  1. Execute Shell
+
+### Bonus Points:  Populate the cache directories
+We found that caching downloaded software on the Jenkins server and pre-populating the build machine had a number of advantages, the greatest of which was reduced fragility (i.e. a build was more likely to complete because, for example, it wasn't dependent on being able to download source code from a server off the coast of Spain).  It also greatly speeded up the build process, and reduced Internet bandwidth usage.
+
+#### On the build machine, after a successful build
+sudo chown -R $USER /Volumes/NEWLY_IMAGED/var/chef/cache/
+
+#### On the Jenkins machine, after a successful build
+1. sudo mkdir -p /var/chef/cache
+1. sudo chown -R user /var/chef/cache
+1. rsync -avH --delete --stats bacon:/Volumes/NEWLY_IMAGED/var/chef/cache /var/chef/
+1. sudo mkdir -p /Library/Caches/Homebrew
+1. sudo chown $USER /Library/Caches/Homebrew
+1. rsync -avH --delete --stats bacon:/Volumes/NEWLY_IMAGED/Library/Caches/Homebrew /Library/Caches/
