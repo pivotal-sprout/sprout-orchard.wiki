@@ -1,1 +1,1 @@
-Welcome to the apple_orchard wiki!
+For help with installation, please refer to our [Installation & Setup](Installation-and-Setup) page.
