@@ -7,7 +7,7 @@ These instructions were tested under OS X Lion 10.7.4 and Xcode 4.3.3
 1. Boot from a Lion Install USB drive
 1. Choose **Disk Utility**; click **Continue**
 1. Use System Preferences to partition it into 2 partions (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
-1. name the first one after the hostname (e.g. "**_bacon_**")
+1. name the first one after the hostname (e.g. "***osx-build-machine***")
 1. name the second one "**NEWLY_IMAGED**"
 1. Click **Apply**
 1. **Cmd-Q** to quit Disk Utility.
@@ -120,11 +120,19 @@ Add the network share where the DeploySutdio masters are located.
  * ssh-keygen -f ~/.ssh/id_apple_orchard -N ''
  * cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}
  * scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/
+1. Append id_apple_orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
+1. Test:<br />
+ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
 
 ## Setting up Jenkins
 
 [Jenkins](http://jenkins-ci.org/) is an extendable open source continuous integration server.  This is how to set up Jenkins to kick off an automatic build of a new image every time a change is committed to the build cookbook(s).
 
+1. Set up ssh's config
+ * vim ~/.ssh/config<br />
+Host *osx-build-machine*<br />
+ IdentityFile ~/.ssh/id_apple_orchard
+ * test:  ssh *osx-build-machine*
 1. Install Jenkins
 1. Add the Git Plugin
 1. Access Jenkins from its web interface
@@ -163,7 +171,7 @@ sudo chown -R $USER /Volumes/NEWLY_IMAGED/var/chef/cache/
 #### On the Jenkins machine, after a successful build
 1. sudo mkdir -p /var/chef/cache
 1. sudo chown -R user /var/chef/cache
-1. rsync -avH --delete --stats bacon:/Volumes/NEWLY_IMAGED/var/chef/cache /var/chef/
+1. rsync -avH --delete --stats *osx-build-machine*:/Volumes/NEWLY_IMAGED/var/chef/cache /var/chef/
 1. sudo mkdir -p /Library/Caches/Homebrew
 1. sudo chown $USER /Library/Caches/Homebrew
-1. rsync -avH --delete --stats bacon:/Volumes/NEWLY_IMAGED/Library/Caches/Homebrew /Library/Caches/
+1. rsync -avH --delete --stats *osx-build-machine*:/Volumes/NEWLY_IMAGED/Library/Caches/Homebrew /Library/Caches/
