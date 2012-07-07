@@ -120,6 +120,7 @@ Add the network share where the DeploySutdio masters are located.
  * ssh-keygen -f ~/.ssh/id_apple_orchard -N ''
  * cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}
  * scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/
+ * [Pivotal Labs only: install ssh-keys to access private cookbooks]
 1. Append id_apple_orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
 1. Test:<br />
 ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
