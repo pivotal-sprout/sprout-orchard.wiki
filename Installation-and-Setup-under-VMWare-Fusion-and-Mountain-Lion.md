@@ -52,6 +52,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
  1. Click **Start Using your Mac**
  1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
  1. Complete installation & reboot
+ 1. Log in as user
 
 1. Bring up a terminal
  1. Type **curl -LO https://github.com/downloads/kennethreitz/osx-gcc-installer/GCC-10.7-v2.pkg**
@@ -71,31 +72,10 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Press **Cmd-Q** to quit Xcode.
  
 1. In your terminal window
- 1. Type **sudo xcode-select -switch /Applications/Xcode.app/Contents/Developer**
+ 1. Type **sudo xcode-select -switch /Applications/Xcode44-DP7.app/Contents/Developer/**
  1. Type **sudo softwareupdate -i -a**
-
-1. Bring up **Address Book**; remove the entry corresponding to the Appstore user (to avoid Chrome using that information to pre-populate address fields) (we want to minimize the personally-identifiable information)
-
-### Create the mostly-pristine image on the DeployStudio server:
-1. Click **Apple Icon** &rarr; **Restart**; click **Restart**
-1. Hold down the **Option** key while rebooting.
-1. Select the DeployStudio Netboot.  You have set up a DeployStudio NetBoot server, haven't you?
-1. Click **Create a master from a volume**
-1. Press the **Play** button (looks like an arrow).
-1. On the Hard Drive dropdown, select **NEWLY_IMAGED**
-1. Image name, e.g. ***10.7.4_4.3.3_12.07.06_23.21***
-1. Press the **Play** button (looks like an arrow).
-1. When it's finished, you'll need to create a symbolic link on the DeployStudio server, in the Masters/HFS subdirectory, e.g.<br />**ln -s 10.7.4\_4.3.3\_12.02.23\_23.30.i386.hfs.dmg lion\_mostly\_pristine.i386.hfs.dmg**
-1. The machine will reboot when it has finished.
-1. Click **Restart** on the login screen.
-1. Hold down the **Option** key while it reboots.
-1. Select **Persistent**. Click the **&uarr;**.
-
-
-#### **Only if you use VMWare Fusion**.  
-VMWare Fusion does not allow netbooting (as of 4.1.3).  If that is the case, you can still create the mostly-pristine image on the DeployStudio server, but the process is more complex:
-
-1. Boot from the Install image, again.
+1. System Preferences &rarr; Startup Disk &rarr; Choose **Mac OS X Install ESD**
+1. Click **Restart**
 1. Bring up **Disk Utility**
 1. Select **NEWLY_IMAGED**
 1. Click **Restore**
