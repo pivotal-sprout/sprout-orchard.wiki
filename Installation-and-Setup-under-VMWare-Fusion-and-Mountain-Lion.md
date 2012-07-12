@@ -29,12 +29,15 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Select the **Persistent** (40GB) partition; click **Install** (takes ~7-30 minutes).
 1. Select Country, e.g. ***United States***; click **Continue**.
 1. Select keyboard layout, e.g. ***U.S.***; click **Continue**.
-1. Select **Don't transfer now**; click **Continue**
+1. Select **Not Now**; click **Continue**
+1. Enable location services if you want
 1. Enter Your Apple ID
  1. Type in your Apple ID, e.g. ***accounts+appstore@pivotallabs.com*** 
  1. Type in the password, e.g. ***Loves2dance***
  1. Click **Continue**
- 1. Review your Registration; click **Continue**
+ 1. Click **Agree**
+ 1. Click **Agree**
+ 1. Uncheck iCloud; click **Continue**
 1. Fill out the **Create Your Computer Account**
  1. Full Name: e.g. ***pivotal***
  1. Account Name:  e.g. ***pivotal***
@@ -43,8 +46,13 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
  1. Uncheck **Allow my Apple ID...**
  1. Password Hint: e.g. ***How do you feel about dancing?***
  1. Click **Continue**
- 1. Click **Start Using Lion**
-1. Log in as user
+ 1. Confirm timezone; Click **Continue**
+ 1. Click **Skip** to Skip registration
+ 1. Click **Skip** again
+ 1. Click **Start Using your Mac**
+ 1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
+ 1. Complete installation & reboot
+
 1. Bring up a terminal
  1. Type **curl -LO https://github.com/downloads/kennethreitz/osx-gcc-installer/GCC-10.7-v2.pkg**
  1. Type **sudo installer -package *.pkg -target /**
