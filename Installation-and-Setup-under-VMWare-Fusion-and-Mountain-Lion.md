@@ -4,15 +4,21 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 ## Initial Virtual Machine Creation
 1. Start VMWare Fusion
 1. **Cmd-N** to start a new virtual machine
-
-
-### Get a workstation.
-1. Boot from a Lion Install USB drive
+1. Continue without disc
+1. Use operating system or disc image (choose a disc or disc image)
+1. Select the ML install disk image (probably ESDInstall.dmg); click **Continue**
+1. Set Version to closest available match; click **Continue**
+1. Click Customize Settings
+1. Select a save location for the VM
+1. Set HDD to 70GB
+1. Set CPU to 2 processor cores
+1. Fire up the VM
+1. Choose your language
 1. Choose **Disk Utility**; click **Continue**
-1. Use System Preferences to partition it into 2 partions (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
-1. name the first one after the hostname (e.g. "***osx-build-machine***")
-1. name the second one "**NEWLY_IMAGED**"
-1. Click **Apply**
+1. Use System Preferences to partition it into 2 partions, one 40GB, the other the remaining (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
+1. name the 40GB one after the hostname (e.g. "***osx-build-machine***")
+1. name the other one "**NEWLY_IMAGED**" (must use this exact string, currently lots of hardcoded dependencies in the scripts)
+1. Click **Apply**; click **Partition**
 1. **Cmd-Q** to quit Disk Utility.
  
 ### Install Lion on the Persistent partition
@@ -20,7 +26,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Splash screen, click **Continue**.
 1. Click **Agree**.
 1. Click **Agree**, again.
-1. Select the **Persistent** partition; click **Install** (takes ~7-30 minutes).
+1. Select the **Persistent** (40GB) partition; click **Install** (takes ~7-30 minutes).
 1. Select Country, e.g. ***United States***; click **Continue**.
 1. Select keyboard layout, e.g. ***U.S.***; click **Continue**.
 1. Select **Don't transfer now**; click **Continue**
