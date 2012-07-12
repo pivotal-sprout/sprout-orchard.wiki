@@ -1,1 +1,1 @@
-For help with installation, please refer to our [Installation & Setup](Installation-and-Setup) page.
+For help with installation, please refer to our [Installation & Setup](wiki/Installation-and-Setup) page.
