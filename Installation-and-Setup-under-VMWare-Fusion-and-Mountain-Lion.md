@@ -2,6 +2,9 @@
 These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 
 ## Initial Virtual Machine Creation
+1. Start VMWare Fusion
+1. **Cmd-N** to start a new virtual machine
+
 
 ### Get a workstation.
 1. Boot from a Lion Install USB drive
