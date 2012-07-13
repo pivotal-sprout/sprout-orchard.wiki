@@ -4,19 +4,20 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 ## Initial Virtual Machine Creation
 1. Start VMWare Fusion
 1. **Cmd-N** to start a new virtual machine
-1. Continue without disc
-1. Use operating system or disc image (choose a disc or disc image)
+1. Click **Continue without disc**
+1. Use operating system or disc image (choose a disc or disc image); click **Continue**
 1. Select the ML install disk image (probably ESDInstall.dmg); click **Continue**
 1. Set Version to closest available match; click **Continue**
 1. Click Customize Settings
 1. Select a save location for the VM
 1. Set HDD to 70GB
 1. Set CPU to 2 processor cores
+1. Set Network to **Connect directly ... (Bridged)**
 1. Fire up the VM
 1. Choose your language
 1. Choose **Disk Utility**; click **Continue**
 1. Use System Preferences to partition it into 2 partions, one 40GB, the other the remaining (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
-1. name the 40GB one after the hostname (e.g. "***osx-build-machine***")
+1. name the 40GB **Persistent**
 1. name the other one "**NEWLY_IMAGED**" (must use this exact string, currently lots of hardcoded dependencies in the scripts)
 1. Click **Apply**; click **Partition**
 1. **Cmd-Q** to quit Disk Utility.
@@ -30,14 +31,14 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Select Country, e.g. ***United States***; click **Continue**.
 1. Select keyboard layout, e.g. ***U.S.***; click **Continue**.
 1. Select **Not Now**; click **Continue**
-1. Enable location services if you want
+1. Click **Enable Location Services** if you want, click **Continue**
 1. Enter Your Apple ID
  1. Type in your Apple ID, e.g. ***accounts+appstore@pivotallabs.com*** 
  1. Type in the password, e.g. ***Loves2dance***
  1. Click **Continue**
  1. Click **Agree**
  1. Click **Agree**
- 1. Uncheck iCloud; click **Continue**
+ 1. Uncheck **Set up iCloud**; click **Continue**
 1. Fill out the **Create Your Computer Account**
  1. Full Name: e.g. ***pivotal***
  1. Account Name:  e.g. ***pivotal***
@@ -50,6 +51,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
  1. Click **Skip** to Skip registration
  1. Click **Skip** again
  1. Click **Start Using your Mac**
+ 1. Bring up Finder; eject Mac OS X Install disk
  1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
  1. Complete installation & reboot
  1. Log in as user
@@ -69,11 +71,10 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Click **Start Using Xcode**
 1. Click **Xcode** &rarr; **Preferences** &rarr; **Downloads** &rarr; **Components**
 1. Select **Command Line Tools**; click **Install**
+1. Enter you Apple Developer credentials
 1. Press **Cmd-Q** to quit Xcode.
  
-1. In your terminal window
- 1. Type **sudo xcode-select -switch /Applications/Xcode44-DP7.app/Contents/Developer/**
- 1. Type **sudo softwareupdate -i -a**
+1. In your terminal window, type **sudo softwareupdate -i -a**
 1. System Preferences &rarr; Startup Disk &rarr; Choose **Mac OS X Install ESD**
 1. Click **Restart**
 1. Bring up **Disk Utility**
@@ -85,13 +86,13 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Click **Erase**
 1. Click on the Apple in the upper-left-hand corner
 1. Click **Startup Disk...** 
-1. Select the first **Persistent** partition
+1. Select the second **Persistent** partition
 1. Click **Restart...**
 1. When it reboots, log in
 1. Bring up **Terminal**
 1. Type **sudo diskutil rename /Volumes/Persistent\ 1 NEWLY_IMAGED**
 1. Mount the DeployStudio server's hard drive.  
-1. Type **DESTFILE=*10.7.4-4.3.3*-$(date +%y.%m.%d-%H.%M).hfs.dmg**
+1. Type **DESTFILE=*10.8-4.4*-$(date +%y.%m.%d-%H.%M).hfs.dmg**
 1. Type **sudo hdiutil create -srcfolder /Volumes/NEWLY_IMAGED /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
 1. Type **sudo asr imagescan --allowfragmentedcatalog --source /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
 1. Type **cd /Volumes/DeployStudio/Masters/HFS/; ln -sf $DESTFILE lion\_mostly\_pristine.i386.hfs.dmg**
