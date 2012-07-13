@@ -95,7 +95,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Type **DESTFILE=*10.8-4.4*-$(date +%y.%m.%d-%H.%M).hfs.dmg**
 1. Type **sudo hdiutil create -srcfolder /Volumes/NEWLY_IMAGED /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
 1. Type **sudo asr imagescan --allowfragmentedcatalog --source /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
-1. Type **cd /Volumes/DeployStudio/Masters/HFS/; ln -sf $DESTFILE lion\_mostly\_pristine.i386.hfs.dmg**
+1. Type **cd /Volumes/DeployStudio/Masters/HFS/; ln -sf $DESTFILE ML\_mostly\_pristine.i386.hfs.dmg**
 
 ### Post-pristine Configuration of "Persistent" personality
 1. Boot the OS X Build machine
@@ -103,24 +103,24 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
  * System Preferences &rarr; Energy Saver &rarr; **Computer Sleep** &rarr; Never
  * System Preferences &rarr; Energy Saver &rarr; **Display Sleep** &rarr; Never
  * System Preferences &rarr; Energy Saver &rarr; **Put the hard disk(s) ...** &rarr; Unchecked
- * System Preferences &rarr; Desktop & Screen Saver &rarr; Screen Saver &rarr; **Start Screen Saver**: Never
+ * System Preferences &rarr; Desktop & Screen Saver &rarr; Screen Saver &rarr; **Start after**: Never
  * System Preferences &rarr; **Screen Sharing**: Checked
  * System Preferences &rarr; **Remote Login**: Checked
  * System Preferences &rarr; Users & Groups &rarr; Automatic login: ***pivotal***
  * System Preferences &rarr; Users & Groups &rarr; ***pivotal*** &rarr; Login Items &rarr; **+**<br />
-Add the network share where the DeploySutdio masters are located.
+Add the network share where the DeployStudio masters are located.
 1. Fix sudo
  * Bring up a terminal
  * sudo visudo
  * append the following line to the sudoers:<br />
 %staff  ALL=(ALL) NOPASSWD: ALL
-1. Set up ssh
- * ssh-keygen -f ~/.ssh/id_apple_orchard -N ''
- * cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}
- * scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/
+1. Set up ssh *(note: if you have multiple Apple Orchard builds, e.g. one VM to build Lion, a different VM to build Mountain Lion, we suggest using the same set of ssh keys across the VMs)*
+ * **ssh-keygen -f ~/.ssh/id_apple_orchard -N ''**
+ * **cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}**
+ * **scp -i ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/**
  * [Pivotal Labs only: install ssh-keys to access private cookbooks]
 1. Append id_apple_orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
-1. Test:<br />
+1. Test passwordless ssh from the build VM to the DeployStudio:<br />
 ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
 
 ## Setting up Jenkins
@@ -131,13 +131,13 @@ ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
  * vim ~/.ssh/config<br />
 Host *osx-build-machine*<br />
  IdentityFile ~/.ssh/id_apple_orchard
- * test:  ssh *osx-build-machine*
+ * test password-less ssh & sudo:  **ssh *osx-build-machine* sudo id**
 1. Install Jenkins
 1. Add the Git Plugin
 1. Access Jenkins from its web interface
 
 ### Create the Jenkins job
-1. Job name: **Apple Orchard Image**<br />
+1. Job name: **Apple Orchard ML Image**<br />
 free-style software project
 1. Description: Creates images to be used by DeployStudio
 1. Source Code Management
@@ -145,7 +145,7 @@ free-style software project
  1. URL of repository: **git://github.com/pivotalexperimental/apple_orchard.git**		
 1. Build Triggers
  1. Check **Poll SCM**
- 1. Schedule * * * * *
+ 1. Schedule 1,16,31,46 * * * *
 1. Build
  1. Select **Execute Shell**
  1. Execute shell Command: Use [this](/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
