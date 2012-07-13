@@ -148,7 +148,8 @@ free-style software project
  1. Schedule 1,16,31,46 * * * *
 1. Build
  1. Select **Execute Shell**
- 1. Execute shell Command: Use [this](/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
+ 1. Execute shell Command: Use [this](https://raw.github.com/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
+1. Click **Save**
 
 ### Create the Jenkins trigger project
 1. Project name: **Apple Orchard Trigger**
