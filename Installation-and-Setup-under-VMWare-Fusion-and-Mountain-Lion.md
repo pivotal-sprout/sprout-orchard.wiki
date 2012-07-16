@@ -8,7 +8,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Use operating system or disc image (choose a disc or disc image); click **Continue**
 1. Select the ML install disk image (probably InstallESD.dmg); click **Continue**
 1. Set Version to closest available match; click **Continue**
-1. Click Customize Settings
+1. Click **Customize Settings**
 1. Select a save location for the VM
 1. Set HDD to 70GB
 1. Set CPU to 2 processor cores
