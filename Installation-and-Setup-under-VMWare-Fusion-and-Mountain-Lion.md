@@ -22,7 +22,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Click **Apply**; click **Partition**
 1. **Cmd-Q** to quit Disk Utility.
  
-### Install Lion on the Persistent partition
+### Install Mountain Lion on the Persistent partition
 1. Select **Reinstall Mac OS X**; Click **Continue**.
 1. Splash screen, click **Continue**.
 1. Click **Agree**.
