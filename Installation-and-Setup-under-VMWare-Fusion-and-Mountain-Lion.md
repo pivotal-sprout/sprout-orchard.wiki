@@ -75,6 +75,7 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Press **Cmd-Q** to quit Xcode.
  
 1. In your terminal window, type **sudo softwareupdate -i -a**
+1. Go to the Virtual Machine &rarr; CD/DVD(SCSI) &rarr; Connect CD/DVD. 
 1. System Preferences &rarr; Startup Disk &rarr; Choose **Mac OS X Install ESD**
 1. Click **Restart**
 1. Bring up **Disk Utility**
