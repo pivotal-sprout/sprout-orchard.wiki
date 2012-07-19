@@ -122,7 +122,7 @@ Add the network share where the DeployStudio masters are located.
 1. Set up ssh *(note: if you have multiple Apple Orchard builds, e.g. one VM to build Lion, a different VM to build Mountain Lion, we suggest using the same set of ssh keys across the VMs)* <br/> To complete the next steps you need to have already set-up Jenkins, if that hasn't been done yet, please do that before proceeding.
  * **ssh-keygen -f ~/.ssh/id_apple_orchard -N ''**
  * **cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}**
- * **scp -i ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/**
+ * **scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/**
  * [Pivotal Labs only: install ssh-keys to access private cookbooks]
 1. Append id_apple_orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
 1. Test passwordless ssh from the build VM to the DeployStudio:<br />
