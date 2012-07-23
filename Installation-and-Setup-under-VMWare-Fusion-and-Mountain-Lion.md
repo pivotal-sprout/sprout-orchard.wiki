@@ -9,10 +9,15 @@ These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
 1. Select the ML install disk image (probably InstallESD.dmg); click **Continue**
 1. Set Version to closest available match; click **Continue**
 1. Click **Customize Settings**
-1. Select a save location for the VM
-1. Set HDD to 70GB
-1. Set CPU to 2 processor cores
-1. Set Network to **Connect directly ... (Bridged)**
+ * Select a save location for the VM
+ * Hard Disk: **70GB**
+ * Set Processors & Memory:<br />
+**2 processor cores**<br />
+**2GB**
+ * Network Adapter:<br />
+select **Connect directly to the physical network (Bridged)**<br />
+Advanced options &rarr; Mac Address: click **Generate**
+ * *You'll probably want to create an entry for this machine in your DNS server and add the created MAC address to your DHCP server.*
 1. Fire up the VM
 1. Choose your language
 1. Choose **Disk Utility**; click **Continue**
