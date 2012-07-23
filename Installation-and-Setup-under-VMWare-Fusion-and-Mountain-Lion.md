@@ -161,16 +161,21 @@ free-style software project
  1. Execute shell Command: Use [this](https://raw.github.com/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
 1. Click **Save**
 
-### Create the Jenkins trigger project
-1. Project name: **Apple Orchard Trigger**
+### Create the Jenkins trigger job
+1. Job name: **Apple Orchard Workstation Trigger**<br />
+free-style software project
+1. Click **OK**
+1. Description: **Triggers a new build of Apple Orchard when the chef cookbook has been modified.**
 1. Source Code Management
 1. Select **Git**
- 1. URL of repository: **git@github.com:pivotal/pivotal_workstation.git**
+ 1. URL of repository: **https://github.com/pivotal/pivotal_workstation.git**
 1. Build Triggers
  1. Check **Poll SCM**<br />
- 1. Schedule 1,16,31,46 * * * *
-1. Build
- 1. Execute Shell
+ 1. Schedule **&nbsp;1,16,31,46 * * * *&nbsp;**
+1. Post-build actions
+ 1. Check **Build other projects**
+ 1. Projects to build **Apple Orchard ML Image**
+1. Click **Save**
 
 ### Bonus Points:  Populate the cache directories
 We found that caching downloaded software on the Jenkins server and pre-populating the build machine had a number of advantages, the greatest of which was reduced fragility (i.e. a build was more likely to complete because, for example, it wasn't dependent on being able to download source code from a server off the coast of Spain).  It also greatly speeded up the build process, and reduced Internet bandwidth usage.
