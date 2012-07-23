@@ -1,1 +1,3 @@
-For help with installation, please refer to our [Installation & Setup](wiki/Installation-and-Setup) page.
+For Mountain Lion under a VMWare Fusion VM, please follow [these](wiki/Installation-and-Setup-under-VMWare-Fusion-and-Mountain-Lion) instructions.
+
+For Lion on a bare-metal machine, please refer to [these](wiki/Installation-and-Setup) instructions.
