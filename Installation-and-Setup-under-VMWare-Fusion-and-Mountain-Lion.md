@@ -177,6 +177,31 @@ free-style software project
  1. Projects to build **Apple Orchard ML Image**
 1. Click **Save**
 
+### Create the DeployStudio workflow
+
+1. ssh into the DeployStudio server as the deploy user:  e.g. ***ssh deploy@deploystudio***
+1. cd into the Masters directory, e.g. ***cd /Shared\ Items/DeployStudio/Masters/HFS/***
+1. create a symbolic link to the pristine image:  **ln -s ML_mostly_pristine.i386.hfs.dmg ML_HEAD.i386.hfs.dmg** 
+1. Open **DeployStudio Admin**
+1. Enter the Server address, User name, and Password; click **Connect**
+1. Select **Workflows** from the left hand navbar
+1. Click the **+** button at the bottom
+1. Enter the information:
+ * Title, e.g. ***1 - ML HEAD***
+ * Description, e.g. ***Mountain Lion (OS X 10.8) HEAD***
+1. Click the **+** next to "Drop Tasks Here"
+1. Drag-and-drop **Partition** over to the tasks
+1. Configure the Partition:
+ * Target Volume: **First Disk Available**
+ * Checked: **Automate**
+1. Drag-and-drop **Restore** over to the tasks, after "Partition"
+1. Configure the Restore:
+ * Image:  **HFS**, use the dropdown to select **ML_HEAD.i386.hfs.dmg**<br />
+(you might need to restart the DeployStudio daemon to pick up the ML_HEAD dmg)
+ * Checked: **Automate**
+1. Drag-and-drop **Software update** over to the tasks, after "Restore"
+1. Click **Save**
+
 ### Bonus Points:  Populate the cache directories
 We found that caching downloaded software on the Jenkins server and pre-populating the build machine had a number of advantages, the greatest of which was reduced fragility (i.e. a build was more likely to complete because, for example, it wasn't dependent on being able to download source code from a server off the coast of Spain).  It also greatly speeded up the build process, and reduced Internet bandwidth usage.
 
