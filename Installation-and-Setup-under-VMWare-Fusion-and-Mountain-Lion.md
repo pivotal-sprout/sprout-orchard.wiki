@@ -196,6 +196,7 @@ free-style software project
  * Checked: **Automate**
 1. Drag-and-drop **Restore** over to the tasks, after "Partition"
 1. Configure the Restore:
+ * Target volume: **First disk available**
  * Image:  **HFS**, use the dropdown to select **ML_HEAD.i386.hfs.dmg**<br />
 (you might need to restart the DeployStudio daemon to pick up the ML_HEAD dmg)
  * Checked: **Automate**
