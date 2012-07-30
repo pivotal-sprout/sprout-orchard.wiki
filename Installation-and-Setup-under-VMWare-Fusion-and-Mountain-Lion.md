@@ -185,7 +185,7 @@ free-style software project
 1. Open **DeployStudio Admin**
 1. Enter the Server address, User name, and Password; click **Connect**
 1. Select **Workflows** from the left hand navbar
-1. Click the **+** button at the bottom
+1. Click the **+** button at the bottom (not the one that's grayed-out)
 1. Enter the information:
  * Title, e.g. ***1 - ML HEAD***
  * Description, e.g. ***Mountain Lion (OS X 10.8) HEAD***
