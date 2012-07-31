@@ -181,7 +181,9 @@ free-style software project
 
 1. ssh into the DeployStudio server as the deploy user:  e.g. ***ssh deploy@deploystudio***
 1. cd into the Masters directory, e.g. ***cd /Shared\ Items/DeployStudio/Masters/HFS/***
-1. create a symbolic link to the pristine image:  **ln -s ML_mostly_pristine.i386.hfs.dmg ML_HEAD.i386.hfs.dmg** 
+1. Create a symbolic link to the pristine image:  **ln -s ML_mostly_pristine.i386.hfs.dmg ML_HEAD.i386.hfs.dmg** 
+1. Create *10.8 Recovery HD Creation.pkg* using [Der Flounder's](http://derflounder.wordpress.com/2012/06/26/creating-an-updated-recovery-hd/) recipe.
+1. Put the resulting .pkg into DeployStudio's packages directory (e.g. */Shared Items/DeployStudio/Packages/* )
 1. Open **DeployStudio Admin**
 1. Enter the Server address, User name, and Password; click **Connect**
 1. Select **Workflows** from the left hand navbar
@@ -200,7 +202,11 @@ free-style software project
  * Image:  **HFS**, use the dropdown to select **ML_HEAD.i386.hfs.dmg**<br />
 (you might need to restart the DeployStudio daemon to pick up the ML_HEAD dmg)
  * Checked: **Automate**
-1. Drag-and-drop **Software update** over to the tasks, after "Restore"
+1. Drag-and-drop **Package Install** over to the tasks, after "Restore"
+ * Target volume: **Previous task target**
+ * Package: **10.8 Recovery HD Creation.pkg**
+ * Checked: **Automate**
+1. Drag-and-drop **Software update** over to the tasks, after "Package Install"
 1. Click **Save**
 
 ### Bonus Points:  Populate the cache directories
