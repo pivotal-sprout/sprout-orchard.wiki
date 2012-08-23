@@ -1,5 +1,5 @@
 # How do I set it up?
-These instructions were tested under OS X Mountain Lion 10.8 and Xcode 4.4
+These instructions were tested under OS X Mountain Lion 10.8.1 and Xcode 4.4.1
 
 ## Initial Virtual Machine Creation
 1. Start VMWare Fusion
