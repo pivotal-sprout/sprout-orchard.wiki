@@ -44,6 +44,15 @@ The whole process has to be performed quickly, as follows:
  1. Click **Start Using your Mac**
  1. Bring up Finder; eject Mac OS X Install disk
  1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
+ 1. Click **Install**
+ 1. Click **OK** to continue anyway
+ 1. Double-click **Install VMware Tools**
+ 1. Click **Continue**
+ 1. Click **Continue**
+ 1. Click **Install**
+ 1. Type in your password; click **Install Software**
+ 1. Click **Continue Installation**
+ 1. Click **Restart**
  1. Complete installation & reboot
  1. Log in as user
 
