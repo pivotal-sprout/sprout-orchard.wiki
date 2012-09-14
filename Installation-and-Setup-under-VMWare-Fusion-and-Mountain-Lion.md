@@ -1,7 +1,7 @@
 # How do I set it up?
 These instructions were tested under OS X Mountain Lion 10.8.1 and Xcode 4.4.1
 
-## Initial Virtual Machine Creation
+### Initial Virtual Machine Creation &amp; disk partitioning
 1. Start VMWare Fusion
 1. **Cmd-N** to start a new virtual machine
 1. Click **Continue without disc**
@@ -59,8 +59,9 @@ Advanced options &rarr; Mac Address: click **Generate**
  1. Bring up Finder; eject Mac OS X Install disk
  1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
  1. Complete installation & reboot
- 1. Log in as user
 
+### Install Developer Tools
+1. Log in as user
 1. Bring up a terminal
  1. Type **curl -LO https://github.com/downloads/kennethreitz/osx-gcc-installer/GCC-10.7-v2.pkg**
  1. Type **sudo installer -package *.pkg -target /**
@@ -78,8 +79,9 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Select **Command Line Tools**; click **Install**
 1. Enter you Apple Developer credentials
 1. Press **Cmd-Q** to quit Xcode.
- 
 1. In your terminal window, type **sudo softwareupdate -i -a**
+
+### Set Up Second (NEWLY_IMAGED) Partition
 1. Go to the Virtual Machine &rarr; CD/DVD(SCSI) &rarr; Connect CD/DVD. 
 1. System Preferences &rarr; Startup Disk &rarr; Choose **Mac OS X Install ESD**
 1. Click **Restart**
