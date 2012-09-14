@@ -150,6 +150,8 @@ Host *osx-build-machine*<br />
 1. Access Jenkins from its web interface
 
 ### Create the Jenkins job
+For convenience, we have copied the [Jenkins XML configuration](https://raw.github.com/pivotalexperimental/apple_orchard/master/assets/jenkins_config.xml) into the repo.
+
 1. Job name: **Apple Orchard ML Image**<br />
 free-style software project
 1. Description: Creates images to be used by DeployStudio
