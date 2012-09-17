@@ -1,7 +1,7 @@
 # How do I set it up?
 These instructions were tested under OS X Mountain Lion 10.8.1 and Xcode 4.4.1
 
-### Initial Virtual Machine Creation &amp; disk partitioning
+### Initial Virtual Machine Creation &amp; Disk Partitioning
 1. Start VMWare Fusion
 1. **Cmd-N** to start a new virtual machine
 1. Click **Continue without disc**
