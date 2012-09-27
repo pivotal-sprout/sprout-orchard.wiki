@@ -60,7 +60,7 @@ Advanced options &rarr; Mac Address: click **Generate**
  1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
  1. Complete installation & reboot
 
-### Install Developer Tools
+### <a name="install_developer">Install Developer Tools</a>
 1. Log in as user
 1. Bring up a terminal
  1. Type **curl -LO https://github.com/downloads/kennethreitz/osx-gcc-installer/GCC-10.7-v2.pkg**
