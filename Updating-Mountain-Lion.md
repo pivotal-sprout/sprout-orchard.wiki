@@ -74,4 +74,6 @@ The whole process has to be performed quickly, as follows:
 1. Enter your workstation password
 1. Press **Cmd-Q** to quit Xcode.
 
+1. System Preferences &rarr; Startup Disk &rarr; Persistent &rarr; Restart...
+
 
