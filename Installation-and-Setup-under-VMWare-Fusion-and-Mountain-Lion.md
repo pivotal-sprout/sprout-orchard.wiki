@@ -23,7 +23,7 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Choose **Disk Utility**; click **Continue**
 1. Use System Preferences to partition it into 2 partions, one 40GB, the other the remaining (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
 1. name the 40GB **Persistent**
-1. name the other one "**NEWLY_IMAGED**" (must use this exact string, currently lots of hardcoded dependencies in the scripts)
+1. name the other one **NEWLY\_IMAGED** (must use this exact string, currently lots of hardcoded dependencies in the scripts)
 1. Click **Apply**; click **Partition**
 1. **Cmd-Q** to quit Disk Utility.
  
