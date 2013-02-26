@@ -37,13 +37,7 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Select keyboard layout, e.g. ***U.S.***; click **Continue**.
 1. Select **Not Now**; click **Continue**
 1. Click **Enable Location Services** if you want, click **Continue**
-1. Enter Your Apple ID
- 1. Type in your Apple ID, e.g. ***accounts+appstore@pivotallabs.com*** 
- 1. Type in the password, e.g. ***Loves2dance***
- 1. Click **Continue**
- 1. Click **Agree**
- 1. Click **Agree**
- 1. Uncheck **Set up iCloud**; click **Continue**
+1. Click **Skip**; click **Skip**
 1. Fill out the **Create Your Computer Account**
  1. Full Name: e.g. ***pivotal***
  1. Account Name:  e.g. ***pivotal***
