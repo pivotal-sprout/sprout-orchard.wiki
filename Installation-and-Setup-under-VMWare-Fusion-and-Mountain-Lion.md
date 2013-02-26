@@ -43,7 +43,6 @@ Advanced options &rarr; Mac Address: click **Generate**
  1. Account Name:  e.g. ***pivotal***
  1. Password:  e.g. ***loves2dance***
  1. Verify:  e.g. ***loves2dance***
- 1. Uncheck **Allow my Apple ID...**
  1. Password Hint: e.g. ***How do you feel about dancing?***
  1. Click **Continue**
  1. Confirm timezone; Click **Continue**
