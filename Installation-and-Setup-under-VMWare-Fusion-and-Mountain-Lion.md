@@ -109,8 +109,8 @@ Advanced options &rarr; Mac Address: click **Generate**
  * System Preferences &rarr; Energy Saver &rarr; **Display Sleep** &rarr; Never
  * System Preferences &rarr; Energy Saver &rarr; **Put the hard disk(s) ...** &rarr; Unchecked
  * System Preferences &rarr; Desktop & Screen Saver &rarr; Screen Saver &rarr; **Start after**: Never
- * System Preferences &rarr; **Screen Sharing**: Checked
- * System Preferences &rarr; **Remote Login**: Checked
+ * System Preferences &rarr; Sharing &rarr; **Screen Sharing**: Checked
+ * System Preferences &rarr; Sharing &rarr; **Remote Login**: Checked
  * System Preferences &rarr; Users & Groups &rarr; Automatic login: ***pivotal***
  * System Preferences &rarr; Users & Groups &rarr; ***pivotal*** &rarr; Login Items &rarr; **+**<br />
 Add the network share where the DeployStudio masters are located.
