@@ -90,13 +90,13 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Click **Erase**
 1. Click on the Apple in the upper-left-hand corner
 1. Click **Startup Disk...** 
-1. Select the second **Persistent** partition
+1. Select the first **Persistent** partition
 1. Click **Restart...**
 1. When it reboots, log in
 1. Bring up **Terminal**
 1. Type **sudo diskutil rename /Volumes/Persistent\ 1 NEWLY_IMAGED**
 1. Mount the DeployStudio server's hard drive.  
-1. Type **DESTFILE=<i>10.8.3beta-4.6</i>-$(date +%y.%m.%d-%H.%M).hfs.dmg**
+1. Type **DESTFILE=<i>10.8.3-4.6.1</i>-$(date +%y.%m.%d-%H.%M).hfs.dmg**
 1. Type **sudo diskutil unmount /Volumes/NEWLY_IMAGED**
 1. Type **sudo fsck_hfs -r $(diskutil info NEWLY_IMAGED | grep Node | awk '{ print $3 }')**
 1. *(note: these steps are too paranoid; shouldn't need to unmount/fsck/mount-read-only)*
