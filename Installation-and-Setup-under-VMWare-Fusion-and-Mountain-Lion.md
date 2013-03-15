@@ -66,17 +66,21 @@ Advanced options &rarr; Mac Address: click **Generate**
  1. Click **Agree** to Xcode License Agreement
  1. Click **Install** to Xcode Component Installation
  1. Type in your password; click **Install Software**
-1. Click **Start Using Xcode**
+1. **Applications** &rarr; **Xcode**
+1. Click **Agree**; click **Install**; enter your password; click **Start Using Xcode**
 1. Click **Xcode** &rarr; **Preferences** &rarr; **Downloads** &rarr; **Components**
+1. Select most-recent IOS simulator; click **Install**
+1. Select second-most-recent IOS simulator; click **Install**
 1. Select **Command Line Tools**; click **Install**
-1. Enter you Apple Developer credentials
 1. Press **Cmd-Q** to quit Xcode.
-1. In your terminal window, type **sudo softwareupdate -i -a**
+1. **System Preferences** &rarr; **Software Update** &rarr; **Check Now**
+1. Install all available updates
+1. Press **Cmd-Q** to quit App Store.
 
 ### Set Up Second (NEWLY_IMAGED) Partition
 1. Go to the Virtual Machine &rarr; CD/DVD(SCSI) &rarr; Connect CD/DVD. 
 1. System Preferences &rarr; Startup Disk &rarr; Choose **Mac OS X Install ESD**
-1. Click **Restart**
+1. Click **Restart...**; click **Restart**
 1. Bring up **Disk Utility**
 1. Select **NEWLY_IMAGED**
 1. Click **Restore**
