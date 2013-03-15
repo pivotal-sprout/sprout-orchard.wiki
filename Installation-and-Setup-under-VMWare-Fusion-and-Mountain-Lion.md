@@ -1,5 +1,5 @@
 # How do I set it up?
-These instructions were tested under OS X Mountain Lion 10.8.1 and Xcode 4.4.1
+These instructions were tested under VMware Fusion 5.0.3, OS X Mountain Lion 10.8.3, and Xcode 4.6.1
 
 ### Initial Virtual Machine Creation &amp; Disk Partitioning
 1. Start VMWare Fusion
@@ -21,8 +21,8 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Fire up the VM
 1. Choose your language
 1. Choose **Disk Utility**; click **Continue**
-1. Use System Preferences to partition it into 2 partions, one 40GB, the other the remaining (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
-1. name the 40GB **Persistent**
+1. Partition into 2 partions, one 45GB, the other the remaining (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
+1. name the 45GB **Persistent**
 1. name the other one **NEWLY\_IMAGED** (must use this exact string, currently lots of hardcoded dependencies in the scripts)
 1. Click **Apply**; click **Partition**
 1. **Cmd-Q** to quit Disk Utility.
@@ -38,6 +38,7 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Select **Not Now**; click **Continue**
 1. Click **Enable Location Services** if you want, click **Continue**
 1. Click **Skip**; click **Skip**
+1. Click **Continue**; click **Agree**
 1. Fill out the **Create Your Computer Account**
  1. Full Name: e.g. ***pivotal***
  1. Account Name:  e.g. ***pivotal***
@@ -46,19 +47,17 @@ Advanced options &rarr; Mac Address: click **Generate**
  1. Password Hint: e.g. ***How do you feel about dancing?***
  1. Click **Continue**
  1. Confirm timezone; Click **Continue**
- 1. Click **Skip** to Skip registration
- 1. Click **Skip** again
+ 1. Click **Skip** to Skip registration; click **Skip** again
  1. Click **Start Using your Mac**
  1. Bring up Finder; eject Mac OS X Install disk
- 1. VMware &rarr; Virtual Machine &rarr; Install VMware Tools
- 1. Complete installation & reboot
+ 1. VMware &rarr; Virtual Machine &rarr; Update VMware Tools
+ 1. Click **Install** to connect the Tools installer CD
+ 1. Click **OK** to continue anyway
+ 1. Double-click **Install VMware Tools**; go with defaults
+ 1. Click **Restart** to finish installing the software
 
 ### <a name="install_developer">Install Developer Tools</a>
 1. Log in as user
-1. Bring up a terminal
- 1. Type **curl -LO https://github.com/downloads/kennethreitz/osx-gcc-installer/GCC-10.7-v2.pkg**
- 1. Type **sudo installer -package *.pkg -target /**
- 1. Type in your password
 1. Click on the **App Store** icon in the dock.
  1. Type **Xcode** in the search bar; press **return**.
  1. Click on the gray **Free** button in Xcode.  It will turn into a green **Install App** button; click that.
