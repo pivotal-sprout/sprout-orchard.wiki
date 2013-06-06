@@ -66,7 +66,7 @@ The whole process has to be performed quickly, as follows:
  1. Type in your password; click **Install Software**
 1. Click **Start Using Xcode**
 1. Click **Xcode** &rarr; **Preferences** &rarr; **Downloads** &rarr; **Components**
-1. Select **Command Line Tools**; click **Install**
+1. Select **Command Line Tools** and the 2 most-recent iOS Simulators (if you're an iOS developer); click **Install**
 1. Enter your workstation password
 1. Press **Cmd-Q** to quit Xcode.
 
