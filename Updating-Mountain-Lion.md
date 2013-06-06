@@ -56,10 +56,6 @@ The whole process has to be performed quickly, as follows:
  1. Complete installation & reboot
  1. Log in as user
 
-1. Bring up a terminal
- 1. Type **curl -LO https://github.com/downloads/kennethreitz/osx-gcc-installer/GCC-10.7-v2.pkg**
- 1. Type **sudo installer -package *.pkg -target /**
- 1. Type in your password
 1. Click on the **App Store** icon in the dock.
  1. Type **Xcode** in the search bar; press **return**.
  1. Click on the gray **Free** button in Xcode.  It will turn into a green **Install App** button; click that.
