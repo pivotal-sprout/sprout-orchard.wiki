@@ -140,6 +140,7 @@ ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
  * vim ~/.ssh/config<br />
 Host *osx-build-machine*<br />
  IdentityFile ~/.ssh/id_apple_orchard
+ User *osx-build-machine-user*
  * test password-less ssh & sudo:  **ssh *osx-build-machine* sudo id**
 1. Install Jenkins
 1. Add the Git Plugin
