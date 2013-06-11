@@ -219,7 +219,7 @@ sudo chown -R $USER /Volumes/NEWLY_IMAGED/var/chef/cache/
 
 #### On the Jenkins machine, after a successful build
 1. sudo mkdir -p /var/chef/cache
-1. sudo chown -R user /var/chef/cache
+1. sudo chown -R *jenkins-user* /var/chef/cache
 1. rsync -avH --delete --stats *osx-build-machine*:/Volumes/NEWLY_IMAGED/var/chef/cache /var/chef/
 1. sudo mkdir -p /Library/Caches/Homebrew
 1. sudo chown $USER /Library/Caches/Homebrew
