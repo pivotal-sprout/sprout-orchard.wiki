@@ -170,7 +170,7 @@ free-style software project
 1. Description: **Triggers a new build of Apple Orchard when the chef cookbook has been modified.**
 1. Source Code Management
 1. Select **Git**
- 1. URL of repository: **https://github.com/pivotal/pivotal_workstation.git**
+ 1. URL of repository: **https://github.com/pivotal-sprout/sprout-wrap.git**
 1. Build Triggers
  1. Check **Poll SCM**<br />
  1. Schedule **&nbsp;1,16,31,46 * * * *&nbsp;**
