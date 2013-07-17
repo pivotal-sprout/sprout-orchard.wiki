@@ -124,13 +124,13 @@ Add the network share where the DeployStudio masters are located.
 %staff  ALL=(ALL) NOPASSWD: ALL
  * sudo mdutil -i off /
 1. Set up ssh *(note: if you have multiple Apple Orchard builds, e.g. one VM to build Lion, a different VM to build Mountain Lion, we suggest using the same set of ssh keys across the VMs)* <br/> To complete the next steps you need to have already set-up Jenkins, if that hasn't been done yet, please do that before proceeding.
- * **ssh-keygen -f ~/.ssh/id_apple_orchard -N ''**
- * **cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}**
- * **scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/**
+ * **ssh-keygen -f ~/.ssh/id_sprout-orchard -N ''**
+ * **cp ~/.ssh/{id_sprout-orchard.pub,authorized_keys}**
+ * **scp ~/.ssh/id_sprout-orchard *jenkins_user@jenkins_server*:.ssh/**
  * [Pivotal Labs only: install ssh-keys to access private cookbooks]
-1. Append id_apple_orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
+1. Append id_sprout-orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
 1. Test passwordless ssh from the build VM to the DeployStudio:<br />
-ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
+ssh -i ~/.ssh/id_sprout-orchard *deploy_userid@deploystudio_server*
 
 ## Setting up Jenkins
 
@@ -139,7 +139,7 @@ ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
 1. Set up ssh's config
  * vim ~/.ssh/config<br />
 Host *osx-build-machine*<br />
- IdentityFile ~/.ssh/id_apple_orchard
+ IdentityFile ~/.ssh/id_sprout-orchard
  User *osx-build-machine-user*
  * test password-less ssh & sudo:  **ssh *osx-build-machine* sudo id**
 1. Install Jenkins
@@ -147,20 +147,20 @@ Host *osx-build-machine*<br />
 1. Access Jenkins from its web interface
 
 ### Create the Jenkins job
-For convenience, we have copied the [Jenkins XML configuration](https://github.com/pivotalexperimental/apple_orchard/blob/master/assets/jenkins_apple_orchard.xml) into the repo.
+For convenience, we have copied the [Jenkins XML configuration](https://github.com/pivotal-sprout/sprout-orchard/blob/master/assets/jenkins_sprout-orchard.xml) into the repo.
 
 1. Job name: **Apple Orchard ML Image**<br />
 free-style software project
 1. Description: Creates images to be used by DeployStudio
 1. Source Code Management
  1. Select **Git**
- 1. URL of repository: **git://github.com/pivotalexperimental/apple_orchard.git**		
+ 1. URL of repository: **git://github.com/pivotal-sprout/sprout-orchard.git**		
 1. Build Triggers
  1. Check **Poll SCM**
  1. Schedule 1,16,31,46 * * * *
 1. Build
  1. Select **Execute Shell**
- 1. Execute shell Command: Use [this](https://raw.github.com/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
+ 1. Execute shell Command: Use [this](https://raw.github.com/pivotal-sprout/sprout-orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
 1. Click **Save**
 
 ### Create the Jenkins trigger job

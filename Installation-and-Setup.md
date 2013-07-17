@@ -117,13 +117,13 @@ Add the network share where the DeploySutdio masters are located.
  * append the following line to the sudoers:<br />
 %staff  ALL=(ALL) NOPASSWD: ALL
 1. Set up ssh
- * ssh-keygen -f ~/.ssh/id_apple_orchard -N ''
- * cp ~/.ssh/{id_apple_orchard.pub,authorized_keys}
- * scp ~/.ssh/id_apple_orchard *jenkins_user@jenkins_server*:.ssh/
+ * ssh-keygen -f ~/.ssh/id_sprout-orchard -N ''
+ * cp ~/.ssh/{id_sprout-orchard.pub,authorized_keys}
+ * scp ~/.ssh/id_sprout-orchard *jenkins_user@jenkins_server*:.ssh/
  * [Pivotal Labs only: install ssh-keys to access private cookbooks]
-1. Append id_apple_orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
+1. Append id_sprout-orchard.pub to the end of the DeployStudio server's userid's .ssh/authorized_keys
 1. Test:<br />
-ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
+ssh -i ~/.ssh/id_sprout-orchard *deploy_userid@deploystudio_server*
 
 ## Setting up Jenkins
 
@@ -132,7 +132,7 @@ ssh -i ~/.ssh/id_apple_orchard *deploy_userid@deploystudio_server*
 1. Set up ssh's config
  * vim ~/.ssh/config<br />
 Host *osx-build-machine*<br />
- IdentityFile ~/.ssh/id_apple_orchard
+ IdentityFile ~/.ssh/id_sprout-orchard
  * test:  ssh *osx-build-machine*
 1. Install Jenkins
 1. Add the Git Plugin
@@ -144,13 +144,13 @@ free-style software project
 1. Description: Creates images to be used by DeployStudio
 1. Source Code Management
  1. Select **Git**
- 1. URL of repository: **git://github.com/pivotalexperimental/apple_orchard.git**		
+ 1. URL of repository: **git://github.com/pivotal-sprout/sprout-orchard.git**		
 1. Build Triggers
  1. Check **Poll SCM**
  1. Schedule * * * * *
 1. Build
  1. Select **Execute Shell**
- 1. Execute shell Command: Use [this](/pivotalexperimental/apple_orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
+ 1. Execute shell Command: Use [this](/pivotal-sprout/sprout-orchard/master/assets/jenkins.sh) shell script as a template, modifying the shell variables to suit your setup.
 
 ### Create the Jenkins trigger project
 1. Project name: **Apple Orchard Trigger**
