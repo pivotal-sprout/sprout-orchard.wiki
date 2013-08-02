@@ -25,7 +25,7 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. name the 45GB **Persistent**
 1. name the other one **NEWLY\_IMAGED** (must use this exact string, currently lots of hardcoded dependencies in the scripts)
 1. Click **Apply**; click **Partition**
-1. **Cmd-Q** to quit Disk Utility.
+1. **Disk Utility &rarr; Quit Disk utility** (don't use Cmd-Q to quit Disk Utility; you'll quit VMware Fusion instead)
  
 ### Install Mountain Lion on the Persistent partition
 1. Select **Reinstall Mac OS X**; Click **Continue**.
@@ -72,14 +72,14 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Select most-recent IOS simulator; click **Install**
 1. Select second-most-recent IOS simulator; click **Install**
 1. Select **Command Line Tools**; click **Install**
-1. Press **Cmd-Q** to quit Xcode.
+1. **Xcode &rarr; Quit Xcode**
 1. **System Preferences** &rarr; **Software Update** &rarr; **Check Now**
 1. Install all available updates
-1. Press **Cmd-Q** to quit App Store.
+1. **App Store &rarr; Quit App Store**
 
 ### Set Up Second (NEWLY_IMAGED) Partition
 1. Go to the Virtual Machine &rarr; CD/DVD(SCSI) &rarr; Connect CD/DVD. 
-1. System Preferences &rarr; Startup Disk &rarr; Choose **Mac OS X Install ESD**
+1. **System Preferences &rarr; Startup Disk &rarr**; Choose **Mac OS X Install ESD**
 1. Click **Restart...**; click **Restart**
 1. Bring up **Disk Utility**
 1. Select **NEWLY_IMAGED**
@@ -88,7 +88,7 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Drag-and-drop **NEWLY_IMAGED** to Destination:
 1. Click **Restore**
 1. Click **Erase**
-1. **Cmd-Q** to quit Disk Utilities
+1. **Disk Utility &rarr; Quit Disk Utility**
 1. **Utilities &rarr; Terminal** to bring up terminal
 1. Type **sudo diskutil rename /Volumes/Persistent\ 1 NEWLY_IMAGED**
 1. Click on the Apple in the upper-left-hand corner
