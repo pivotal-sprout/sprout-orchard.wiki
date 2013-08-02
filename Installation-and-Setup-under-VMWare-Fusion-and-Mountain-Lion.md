@@ -90,18 +90,19 @@ Advanced options &rarr; Mac Address: click **Generate**
 1. Click **Erase**
 1. **Disk Utility &rarr; Quit Disk Utility**
 1. **Utilities &rarr; Terminal** to bring up terminal
-1. Type **sudo diskutil rename /Volumes/Persistent\ 1 NEWLY_IMAGED**
+1. Type **diskutil rename /Volumes/Persistent\ 1 NEWLY_IMAGED**
 1. Click on the Apple in the upper-left-hand corner
 1. Click **Startup Disk...** 
-1. Select the first **Persistent** partition
+1. Select the **Persistent** partition
 1. Click **Restart...**
 1. When it reboots, log in
 1. Bring up **Terminal**
 1. Mount the DeployStudio server's hard drive.  Check **Remember this password in my keychain**
 1. Type **DESTFILE=<i>10.8.5-4.6.3</i>-$(date -u +%Y-%m-%d-%H:%M).i386.hfs.dmg**
+1. *(note: the following steps are perhaps overly cautious; shouldn't need to unmount/fsck/mount-read-only)*
 1. Type **sudo diskutil unmount /Volumes/NEWLY_IMAGED**
 1. Type **sudo fsck_hfs -r $(diskutil info NEWLY_IMAGED | grep Node | awk '{ print $3 }')**
-1. *(note: these steps are too paranoid; shouldn't need to unmount/fsck/mount-read-only)*
+
 1. Type **sudo diskutil mount readOnly $(diskutil info NEWLY_IMAGED | grep Node | awk '{ print $3 }')**
 1. Type **sudo hdiutil create -srcfolder /Volumes/NEWLY_IMAGED /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
 1. Type **sudo asr imagescan --allowfragmentedcatalog --source /Volumes/DeployStudio/Masters/HFS/$DESTFILE**
