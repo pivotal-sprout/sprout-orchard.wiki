@@ -10,10 +10,10 @@ These instructions were tested under VMware Fusion 5.0.3, OS X Mountain Lion 10.
 1. Set Version to closest available match; click **Continue**
 1. Click **Customize Settings**
  * Select a save location for the VM
- * Hard Disk: **70GB**
+ * Hard Disk: **80GB**
  * Set Processors & Memory:<br />
 **2 processor cores**<br />
-**2GB**
+**4GB**
  * Network Adapter:<br />
 select **Connect directly to the physical network (Bridged)**<br />
 Advanced options &rarr; Mac Address: click **Generate**
