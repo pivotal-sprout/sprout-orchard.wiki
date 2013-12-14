@@ -1,39 +1,41 @@
 # How do I set it up?
-These instructions were tested under VMware Fusion 5.0.3, OS X Mavericks Developer Preview 7, and Xcode 5 Developer Preview 6.
+These instructions were tested under VMware Fusion 6.0.2, OS X Mavericks 9.0 and Xcode 5.
 
 ### Initial Virtual Machine Creation &amp; Disk Partitioning
-1. Start VMWare Fusion
-1. **Cmd-N** to start a new virtual machine
-1. Click **Continue without disc**
-1. Use operating system or disc image (choose a disc or disc image); click **Continue**
-1. Select the ML install disk image (probably InstallESD.dmg); click **Continue**
-1. Set Version to closest available match; click **Continue**
+
+Start VMWare Fusion
+
+1. Make sure you've downloaded OS X Mavericks from the App Store.  Finder should show a folder */Applications/Install OS X Mavericks*
+2. Click **Add &rarr; New...** (if you're not already prompted to choose a disc image)
+1. Click **Install from disc or image**; Click **Continue**
+1. Click **Use another disc or disc image...**
+2. Browse to */Applications/Install OS X Mavericks*; Click **Open**; Click **Continue**
 1. Click **Customize Settings**
- * Select a save location for the VM
- * Hard Disk: **90GB**
- * Set Processors & Memory:<br />
-**2 processor cores**<br />
-**4GB**
- * Network Adapter:<br />
-select **Connect directly to the physical network (Bridged)**<br />
-Advanced options &rarr; Mac Address: click **Generate**
- * *You'll probably want to create an entry for this machine in your DNS server and add the created MAC address to your DHCP server.*
+	 * Select a save location for the VM, e.g. "/Volumes/image-factory/image-factory"
+	 * Click **Save**
+	 * Wait ~10 minutes
+1. Click **Customize Settings**	 again
+	 * Hard Disk: **100GB**
+	 * Set Processors & Memory:<br />
+	**2 processor cores**<br />
+	**4GB**
+	 * Network Adapter:<br />
+	select **Bridged Networking &rarr; Ethernet** (you may decide to use WiFi if your connection is a wireless one)<br />
+	**Advanced options &rarr; Mac Address:** click **Generate**
+	 * *You'll probably want to create an entry for this machine in your DNS server and add the created MAC address to your DHCP server.*
 1. Fire up the VM
 1. Choose your language
 1. **Utilities &rarr; Disk Utility**
-1. Partition into 2 partions, one 50GB, the other the remaining (Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled))
-1. name the 50GB **Persistent**
-1. name the other one **NEWLY\_IMAGED** (must use this exact string, currently lots of hardcoded dependencies in the scripts)
+1. Partition into 2 partitions, one 70GB (name this partition **Persistent**), the other the remaining space (name this partition **NEWLY\_IMAGED**. You must use this exact string, there are many hardcoded dependencies in the scripts) [Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled)]
 1. Click **Apply**; click **Partition**
 1. **Disk Utility &rarr; Quit Disk utility** (don't use Cmd-Q to quit Disk Utility; you'll quit VMware Fusion instead)
 
-### Install Mavericks DP6 on the Persistent partition
+### Install Mavericks on the Persistent partition
 
-Note, we weren't able to perform this section as described.  Instead, we made a bootable OS X Mavericks USB drive by following [these notes](http://forums.macrumors.com/showthread.php?t=1594017), and then we connected the USB drive to the VM (not the host) (the VM needs to be powered on in order to be prompted whether to attach the USB drive to the host or the VM).
-
+1. Click **Install OS X**
 1. Install OS X splash screen, click **Continue**.
-1. Click **Agree**.
-1. Select the **Persistent** (40GB) partition; click **Install** (takes ~7-30 minutes).
+1. Click **Agree**; Click **Agree** (yes, a second time)
+1. Select the **Persistent** (70GB) partition; click **Install** (takes ~7-30 minutes).
 1. Select Country, e.g. ***United States***; click **Continue**.
 1. Select keyboard layout, e.g. ***U.S.***; click **Continue**.
 1. Select **Don't transfer**; click **Continue**
@@ -51,40 +53,35 @@ Note, we weren't able to perform this section as described.  Instead, we made a 
  1. Select **Don't register**; click **Continue**
  1. Click **Skip**
  1. Click **Start Using your Mac**
- 1. Bring up Finder; eject Mac OS X Install disk
- 1. VMware &rarr; Virtual Machine &rarr; Update VMware Tools
- 1. Click **Install** to connect the Tools installer CD
+ 1. If prompted *Do you want to use NEWLY_IMAGED to back up...*, click **Don't Use**
+ 1. **VMware &rarr; Virtual Machine &rarr; Update VMware Tools**
  1. Click **OK** to continue anyway
- 1. Double-click **Update VMware Tools**; go with defaults
+ 1. Double-click **Install VMware Tools**, go with defaults, click **Continue Installation** when prompted, 
  1. Click **Restart** to finish installing the software
 
 ### <a name="install_developer">Install Developer Tools</a>
 
-1. Download Command Line Tools (OS X Mavericks) for Xcode 5 DP6
-1. Double-click to open .dmg
-1. Double-click .pkg to install; go with defaults
-1. Download Xcode 5 DP6 from developer.apple.com
-1. Copy to /Applications
+1. Open **App Store**
+2. Type **Xcode** in the searchbar
+3. *Xcode* should be the first one; click the gray **FREE** button, click it.  It will turn into a green **INSTALL APP** button. Click it.
+1. Enter your *Apple ID* and *Password*.  Click **Sign In**
 1. Bring up Xcode
 1. Click **Agree** (Xcode and iOS SDK License Agreement)
 1. Click **Xcode** &rarr; **Preferences** &rarr; **Downloads** &rarr; **Components**
-1. Select most-recent IOS simulator; click **Install**
-1. Select second-most-recent IOS simulator; click **Install**
+1. Select most-recent IOS simulator; click **Install**; enter your password, click **Install Software**
 1. **Xcode &rarr; Quit Xcode**
-2. Type the following (this shouldn't be necessary when command line tools are installed via Xcode rather than being installed as a separate .pkg):   
-`sudo xcode-select --switch /Applications/Xcode5-DP6.app/Contents/Developer`
-1. **System Preferences** &rarr; **Software Update** &rarr; **Check Now**
-1. Install all available updates
+1. **App Store** &rarr; **Updates**
+1. Install all available updates (i.e. click **UPDATE ALL**)
 1. Click **Not Now** if it asks if you want to automatically install updates when they are ready
 1. **App Store &rarr; Quit App Store**
-1. When it reboots, Xcode may want to install more components; agree
+2. (let it reboot if it needs to reboot)
 
 ### Set Up Second (NEWLY_IMAGED) Partition
 
 
-1. Go to the Virtual Machine &rarr; CD/DVD(SCSI) &rarr; Connect CD/DVD. 
-1. **System Preferences &rarr; Startup Disk &rarr**; Choose **Mac OS X Install ESD**
-1. Click **Restart...**; click **Restart**
+1. *[We use our NetBoot server to boot an impartial drive to do the imaging; we need a more universal way; let me know if you find one that works for you]*
+1. **VMware Fusion &rarr; Command + E &rarr; Startup Disk**; Choose **Network Adapter Ethernet**
+2. Click **Restart...**
 1. Bring up **Disk Utility**
 1. Select **NEWLY_IMAGED**
 1. Click **Restore**
@@ -96,13 +93,13 @@ Note, we weren't able to perform this section as described.  Instead, we made a 
 1. **Utilities &rarr; Terminal** to bring up terminal
 1. Type **diskutil rename /Volumes/Persistent\ 1 NEWLY_IMAGED**
 1. Click on the Apple in the upper-left-hand corner
-1. Click **Startup Disk...** 
-1. Select the **Persistent** partition
-1. Click **Restart...**
+1. Click **Shut Down**
+2. After it has shut down, **VMware Fusion &rarr; Command + E &rarr; Startup Disk**; Choose **Hard Disk**; Click **Restart...**
 1. When it reboots, log in
+1. *[With respect to our DeployStudio server, we have created a share, DeployStudio, which has our images in it.  We have also created a user *deploy*, with write permissions to that share.  You may choose to set up your environment differently]*
+1. Mount the DeployStudio server's hard drive (in Finder: **Command + K &rarr; afp://deploystudio**; log in with a user with share permissions).  Check **Remember this password in my keychain**
 1. Bring up **Terminal**
-1. Mount the DeployStudio server's hard drive.  Check **Remember this password in my keychain**
-1. `DESTFILE=10.9.DP7-5.DP6-$(date -u +%Y-%m-%d-%H:%M).i386.hfs.dmg`
+1. `DESTFILE=10.9-5.0.2-$(date -u +%Y-%m-%d-%H:%M).i386.hfs.dmg`
 1. *(note: the following steps are perhaps overly cautious; shouldn't need to unmount/fsck/mount-read-only)*
 1. `sudo diskutil unmount /Volumes/NEWLY_IMAGED`
 1. `sudo fsck_hfs -r $(diskutil info NEWLY_IMAGED | grep Node | awk '{ print $3 }')`
