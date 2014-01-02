@@ -107,7 +107,7 @@ Start VMWare Fusion
 1. `sudo diskutil mount readOnly $(diskutil info NEWLY_IMAGED | grep Node | awk '{ print $3 }')`
 1. `sudo hdiutil create -srcfolder /Volumes/NEWLY_IMAGED /Volumes/DeployStudio/Masters/HFS/$DESTFILE`
 1. `sudo asr imagescan --allowfragmentedcatalog --source /Volumes/DeployStudio/Masters/HFS/$DESTFILE`
-1. `cd /Volumes/DeployStudio/Masters/HFS/; ln -sf $DESTFILE mav-beta\_mostly\_pristine.i386.hfs.dmg`
+1. `cd /Volumes/DeployStudio/Masters/HFS/; ln -sf $DESTFILE mav\_mostly\_pristine.i386.hfs.dmg`
 
 ### Post-pristine Configuration of "Persistent" personality
 1. Boot the OS X Build machine
