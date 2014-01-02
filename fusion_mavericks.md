@@ -25,14 +25,14 @@ Start VMWare Fusion
 	 * *You'll probably want to create an entry for this machine in your DNS server and add the created MAC address to your DHCP server.*
 1. Fire up the VM
 1. Choose your language
-1. **Utilities &rarr; Disk Utility**
+1. **Disk Utility**
 1. Partition into 2 partitions, one 70GB (name this partition **Persistent**), the other the remaining space (name this partition **NEWLY\_IMAGED**. You must use this exact string, there are many hardcoded dependencies in the scripts) [Partition Map Scheme: GUID Partition Table; Format: Mac OS Extended (Journaled)]
 1. Click **Apply**; click **Partition**
 1. **Disk Utility &rarr; Quit Disk utility** (don't use Cmd-Q to quit Disk Utility; you'll quit VMware Fusion instead)
 
 ### Install Mavericks on the Persistent partition
 
-1. Click **Install OS X**
+1. Click **Install OS X**; click **Continue**
 1. Install OS X splash screen, click **Continue**.
 1. Click **Agree**; Click **Agree** (yes, a second time)
 1. Select the **Persistent** (70GB) partition; click **Install** (takes ~7-30 minutes).
@@ -53,10 +53,10 @@ Start VMWare Fusion
  1. Select **Don't register**; click **Continue**
  1. Click **Skip**
  1. Click **Start Using your Mac**
- 1. If prompted *Do you want to use NEWLY_IMAGED to back up...*, click **Don't Use**
  1. **VMware &rarr; Virtual Machine &rarr; Update VMware Tools**
- 1. Click **OK** to continue anyway
- 1. Double-click **Install VMware Tools**, go with defaults, click **Continue Installation** when prompted, 
+ 1. Click **Install**
+ 1. If prompted *Do you want to use NEWLY_IMAGED to back up...*, click **Don't Use**
+1. Double-click **Install VMware Tools**, go with defaults, click **Continue Installation** when prompted, 
  1. Click **Restart** to finish installing the software
 
 ### <a name="install_developer">Install Developer Tools</a>
@@ -67,8 +67,9 @@ Start VMWare Fusion
 1. Enter your *Apple ID* and *Password*.  Click **Sign In**
 1. Bring up Xcode
 1. Click **Agree** (Xcode and iOS SDK License Agreement)
-1. Click **Xcode** &rarr; **Preferences** &rarr; **Downloads** &rarr; **Components**
-1. Select most-recent IOS simulator; click **Install**; enter your password, click **Install Software**
+1. If you'll be doing IOS development, do the following:
+	1. Click **Xcode** &rarr; **Preferences** &rarr; **Downloads** &rarr; **Components**
+	1. Select most-recent IOS simulator; click **Install**; enter your password, click **Install Software**
 1. **Xcode &rarr; Quit Xcode**
 1. **App Store** &rarr; **Updates**
 1. Install all available updates (i.e. click **UPDATE ALL**)
@@ -99,7 +100,7 @@ Start VMWare Fusion
 1. *[With respect to our DeployStudio server, we have created a share, DeployStudio, which has our images in it.  We have also created a user *deploy*, with write permissions to that share.  You may choose to set up your environment differently]*
 1. Mount the DeployStudio server's hard drive (in Finder: **Command + K &rarr; afp://deploystudio**; log in with a user with share permissions).  Check **Remember this password in my keychain**
 1. Bring up **Terminal**
-1. `DESTFILE=10.9-5.0.2-$(date -u +%Y-%m-%d-%H:%M).i386.hfs.dmg`
+1. `DESTFILE=10.9.1-5.0.2-$(date -u +%Y-%m-%d-%H:%M).i386.hfs.dmg`
 1. *(note: the following steps are perhaps overly cautious; shouldn't need to unmount/fsck/mount-read-only)*
 1. `sudo diskutil unmount /Volumes/NEWLY_IMAGED`
 1. `sudo fsck_hfs -r $(diskutil info NEWLY_IMAGED | grep Node | awk '{ print $3 }')`
